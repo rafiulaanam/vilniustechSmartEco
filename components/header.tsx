@@ -3,11 +3,11 @@
 import type React from "react"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import Image from "next/image"
+import { Menu, X } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -68,16 +68,15 @@ export function Header() {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <Link href="/signin">
-            <Button variant="outline" className="border-2 font-semibold bg-transparent">
-              Sign In
-            </Button>
-          </Link>
-          <Link href="/signup">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
-              Get Started
-            </Button>
-          </Link>
+          <Button asChild variant="outline" className="border-2 font-semibold bg-transparent">
+            <Link href="/signin">Sign In</Link>
+          </Button>
+          <Button
+            asChild
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+          >
+            <Link href="/signup">Get Started</Link>
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -108,16 +107,19 @@ export function Header() {
               </Link>
             ))}
             <div className="pt-3 space-y-2 border-t border-border mt-3">
-              <Link href="/signin" className="block">
-                <Button variant="outline" className="w-full bg-transparent border-2 font-semibold">
-                  Sign In
-                </Button>
-              </Link>
-              <Link href="/signup" className="block">
-                <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
-                  Get Started
-                </Button>
-              </Link>
+              <Button
+                asChild
+                variant="outline"
+                className="w-full bg-transparent border-2 font-semibold"
+              >
+                <Link href="/signin">Sign In</Link>
+              </Button>
+              <Button
+                asChild
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+              >
+                <Link href="/signup">Get Started</Link>
+              </Button>
             </div>
           </div>
         </div>
