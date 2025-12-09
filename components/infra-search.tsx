@@ -1,53 +1,12 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useMemo, useState } from "react"
 import { Search, Star } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { EQUIPMENT } from "@/data/equipment"
 
 const QUICK_SEARCH_TAGS = ["TOP EQUIPMENTS", "DIGITAL TRANSFORMATION", "ENTITIES"]
-
-const EQUIPMENT_CARDS = [
-  {
-    id: 1,
-    title: "Cold and Hot plates press",
-    image: "/cold-hot-plates-press-equipment.jpg",
-    category: "Materials Characterisation",
-    subcategory: "Mechanical Properties",
-    detail: "Extrusion",
-    organization: "sample org",
-    tags: ["TOP EQUIPMENTS"],
-  },
-  {
-    id: 2,
-    title: "Animal Experimentation Research Platform",
-    image: "/animal-research-platform-laboratory.webp",
-    category: "Infrastructure",
-    subcategory: "In Vivo",
-    detail: "Experimentation with live animals",
-    organization: "sample org",
-    tags: ["DIGITAL TRANSFORMATION"],
-  },
-  {
-    id: 3,
-    title: "INFORS HT Multitron Standard shaker",
-    image: "/multitron-shaker-laboratory-equipment.jpg",
-    category: "Infrastructure",
-    subcategory: "Laboratory",
-    detail: "Fluids",
-    organization: "id.AB",
-    tags: ["TOP EQUIPMENTS", "ENTITIES"],
-  },
-  {
-    id: 4,
-    title: "Fragment analyzer 12",
-    image: "/fragment-analyzer-equipment.webp",
-    category: "Process Equipment - Biological",
-    subcategory: "Characterisation",
-    detail: "Analysers",
-    organization: "sample org",
-    tags: ["TOP EQUIPMENTS"],
-  },
-]
 
 export function InfraSearch() {
   const [activeTab, setActiveTab] = useState<"search" | "advanced">("search")
@@ -55,15 +14,20 @@ export function InfraSearch() {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 
   const filteredEquipment = useMemo(() => {
-    return EQUIPMENT_CARDS.filter((equipment) => {
-      const matchesSearch =
-        searchQuery === "" ||
-        equipment.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        equipment.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        equipment.subcategory.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        equipment.detail.toLowerCase().includes(searchQuery.toLowerCase())
+    return EQUIPMENT.filter((equipment) => {
+      const query = searchQuery.toLowerCase()
 
-      const matchesTags = selectedTags.length === 0 || selectedTags.some((tag) => equipment.tags.includes(tag))
+      const matchesSearch =
+        query === "" ||
+        equipment.title.toLowerCase().includes(query) ||
+        equipment.category.toLowerCase().includes(query) ||
+        equipment.subcategory.toLowerCase().includes(query) ||
+        equipment.detail.toLowerCase().includes(query) ||
+        equipment.organization.toLowerCase().includes(query)
+
+      const matchesTags =
+        selectedTags.length === 0 ||
+        selectedTags.some((tag) => equipment.quickTags.includes(tag))
 
       return matchesSearch && matchesTags
     })
@@ -74,7 +38,7 @@ export function InfraSearch() {
   }
 
   const handleSearch = () => {
-    console.log("[v0] Search triggered with query:", searchQuery)
+    console.log("[InfraSearch] Search triggered with query:", searchQuery)
   }
 
   return (
@@ -83,7 +47,9 @@ export function InfraSearch() {
       <div className="bg-primary text-primary-foreground py-8 px-6">
         <div className="max-w-6xl mx-auto">
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-bold text-pretty mb-6">INFRASTRUCTURE & EQUIPMENT SEARCH</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-pretty mb-6">
+            INFRASTRUCTURE &amp; EQUIPMENT SEARCH
+          </h1>
 
           {/* Tabs */}
           <div className="flex gap-4 mb-6 border-b border-primary-foreground/20">
@@ -112,7 +78,7 @@ export function InfraSearch() {
           {/* Search Box */}
           <div className="flex gap-3 mb-6">
             <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="text"
                 placeholder="Enter keywords"
@@ -132,11 +98,11 @@ export function InfraSearch() {
           {/* Quick Search Tags */}
           <div className="flex flex-wrap gap-3 items-center">
             <span className="text-sm font-semibold text-primary-foreground/80">QUICK SEARCH:</span>
-            {QUICK_SEARCH_TAGS.map((tag, index) => (
+            {QUICK_SEARCH_TAGS.map((tag) => (
               <button
-                key={index}
+                key={tag}
                 onClick={() => handleTagToggle(tag)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all transform hover:scale-105 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all hover:scale-105 ${
                   selectedTags.includes(tag)
                     ? "bg-accent text-accent-foreground"
                     : "bg-primary-foreground/20 hover:bg-primary-foreground/30 text-primary-foreground"
@@ -154,7 +120,7 @@ export function InfraSearch() {
         <div className="max-w-6xl mx-auto">
           {/* Results Count */}
           <p className="text-sm text-muted-foreground mb-8">
-            Showing {filteredEquipment.length} of {EQUIPMENT_CARDS.length} equipment
+            Showing {filteredEquipment.length} of {EQUIPMENT.length} equipment
             {selectedTags.length > 0 && ` • Filtered by: ${selectedTags.join(", ")}`}
           </p>
 
@@ -164,7 +130,7 @@ export function InfraSearch() {
               filteredEquipment.map((equipment) => (
                 <div
                   key={equipment.id}
-                  className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-border"
+                  className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-border"
                 >
                   {/* Image Container */}
                   <div className="relative w-full h-48 bg-muted overflow-hidden group">
@@ -174,21 +140,19 @@ export function InfraSearch() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <button className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-lg hover:bg-accent hover:text-accent-foreground transition-all">
-                      <Star className="w-5 h-5 text-muted-foreground hover:text-accent-foreground" />
+                      <Star className="w-5 h-5 text-muted-foreground" />
                     </button>
                   </div>
 
                   {/* Content */}
                   <div className="p-4">
-                    {/* Title */}
-                    <a
+                    <Link
                       href={`/infra/${equipment.id}`}
-                      className="font-semibold text-sm text-card-foreground mb-3 line-clamp-2 hover:text-primary transition-colors cursor-pointer block"
+                      className="font-semibold text-sm text-card-foreground mb-3 line-clamp-2 hover:text-primary transition-colors block"
                     >
                       {equipment.title}
-                    </a>
+                    </Link>
 
-                    {/* Metadata */}
                     <div className="space-y-2">
                       <div className="bg-muted rounded p-2 text-xs text-muted-foreground text-center">
                         {equipment.category}
@@ -201,14 +165,17 @@ export function InfraSearch() {
                       </div>
                     </div>
 
-                    {/* Organization */}
-                    <p className="text-xs text-muted-foreground mt-3 text-center">{equipment.organization}</p>
+                    <p className="text-xs text-muted-foreground mt-3 text-center">
+                      {equipment.organization}
+                    </p>
                   </div>
                 </div>
               ))
             ) : (
               <div className="col-span-full text-center py-12">
-                <p className="text-muted-foreground text-lg">No equipment found matching your criteria.</p>
+                <p className="text-muted-foreground text-lg">
+                  No equipment found matching your criteria.
+                </p>
               </div>
             )}
           </div>

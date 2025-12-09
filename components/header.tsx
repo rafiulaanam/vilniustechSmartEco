@@ -1,5 +1,7 @@
 "use client"
 
+import type React from "react"
+
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
@@ -12,16 +14,27 @@ export function Header() {
   const pathname = usePathname()
 
   const menuItems = [
-    { label: "Infra", href: "/infra", id: "infra" },
+    { label: "Infra", href:  "/infra", id: "infra" },
     { label: "Services", href: "/services", id: "services" },
     { label: "Portfolio", href: "/portfolio", id: "portfolio" },
-    { label: "Clients", href: "#clients", id: "clients" },
-    { label: "smartEcoTech", href: "#smartecotech", id: "smartecotech" },
+    { label: "Clients", href: "/clients", id: "clients" },
+    { label: "smartEcoTech", href: "/smart-ecotech", id: "smartecotech" },
   ]
 
   const isActive = (href: string) => {
     if (href.startsWith("#")) return false
     return pathname === href
+  }
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#") && pathname === "/") {
+      e.preventDefault()
+      const element = document.getElementById(href.substring(1))
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" })
+        setIsOpen(false)
+      }
+    }
   }
 
   return (
@@ -38,6 +51,7 @@ export function Header() {
             <Link
               key={item.id}
               href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
               className={`text-sm font-medium transition-colors duration-200 relative pb-2 group ${
                 isActive(item.href) ? "text-primary" : "text-foreground/70 hover:text-foreground"
               }`}
@@ -83,6 +97,7 @@ export function Header() {
               <Link
                 key={item.id}
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
                   isActive(item.href)
                     ? "text-primary bg-primary/5"

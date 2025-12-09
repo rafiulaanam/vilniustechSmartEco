@@ -26,7 +26,10 @@ const features = [
 
 export function Features() {
   return (
-    <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+    <section
+      id="features"
+      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-muted/30 to-background"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">Powerful Features</h2>
@@ -43,7 +46,7 @@ export function Features() {
                 key={feature.id}
                 className="p-8 border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10"
               >
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-4">
                   <Icon className="text-primary-foreground h-6 w-6" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
